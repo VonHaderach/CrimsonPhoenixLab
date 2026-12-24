@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "author": "IST-231 Team 4 (ISIT)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -180,
+      "left": -160,
+      "attrs": {
+        "distance": "200"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cliff",
+      "top": 30,
+      "left": -210,
+      "attrs": {
+        "color": "red",
+        "label": "Cliff IRQ"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_start",
+      "top": 120,
+      "left": -210,
+      "attrs": {
+        "color": "green",
+        "label": "Start/Pause"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_carpet",
+      "top": 200,
+      "left": -210,
+      "attrs": {
+        "label": "Carpet Sensor"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_proleap",
+      "top": -140,
+      "left": 220,
+      "attrs": {
+        "label": "ProLeap"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_versalift",
+      "top": 10,
+      "left": 220,
+      "attrs": {
+        "label": "VersaLift"
+      }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "led_status",
+      "top": 170,
+      "left": 240,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 150,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 180,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_blue",
+      "top": 210,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "ultrasonic1:VCC",
+      "esp:5V",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ultrasonic1:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ultrasonic1:TRIG",
+      "esp:5",
+      "green",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "ultrasonic1:ECHO",
+      "esp:18",
+      "blue",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "btn_cliff:1.r",
+      "esp:4",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btn_cliff:2.r",
+      "esp:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btn_start:1.r",
+      "esp:15",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "btn_start:2.r",
+      "esp:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "pot_carpet:VCC",
+      "esp:3V3",
+      "red",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pot_carpet:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "pot_carpet:SIG",
+      "esp:34",
+      "purple",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "servo_proleap:V+",
+      "esp:5V",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo_proleap:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo_proleap:PWM",
+      "esp:13",
+      "yellow",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo_versalift:V+",
+      "esp:5V",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo_versalift:GND",
+      "esp:GND.2",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo_versalift:PWM",
+      "esp:12",
+      "cyan",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "esp:25",
+      "r_red:1",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_red:2",
+      "led_status:R",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "esp:2",
+      "r_green:1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_green:2",
+      "led_status:G",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "esp:26",
+      "r_blue:1",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_blue:2",
+      "led_status:B",
+      "blue",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_status:COM",
+      "esp:GND.2",
+      "black",
+      [
+        "v0"
+      ]
+    ]
+  ],
+  "dependencies": {
+    "ESP32Servo": "3.0.5"
+  }
+}
