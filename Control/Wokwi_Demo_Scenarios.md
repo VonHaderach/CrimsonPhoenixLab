@@ -5,7 +5,7 @@
 **Исполнитель:** Матюшенко А.Г.  
 **PDM-репозиторий:** `https://github.com/VonHaderach/CrimsonPhoenixLab`  
 **Каталог размещения:** `/Control/`  
-**Ссылка на интерактивный стенд Wokwi:** `[Вставьте ссылку на сохраненный проект Wokwi, например: https://wokwi.com/projects/XXXXXXXXXXXX]`
+**Ссылка на интерактивный стенд Wokwi:** `https://wokwi.com/projects/484284387057483777`
 
 ---
 
